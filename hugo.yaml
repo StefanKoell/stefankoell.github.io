@@ -84,8 +84,7 @@ module:
   imports:
     - path: github.com/StefanKoell/hugo-theme-chirpy
   hugoVersion:
-    extended: true
-    min: 0.164.0
+    min: 0.172.0
 
 markup:
   goldmark:

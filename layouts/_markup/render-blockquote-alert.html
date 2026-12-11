@@ -1,0 +1,25 @@
+{{- $types := dict
+  "note" "info"
+  "info" "info"
+  "important" "info"
+  "tip" "tip"
+  "warning" "warning"
+  "caution" "danger"
+  "danger" "danger"
+-}}
+{{- $prompt := index $types .AlertType | default "info" -}}
+{{- $class := printf "prompt-%s" $prompt -}}
+{{- with .Attributes.class -}}
+  {{- $class = printf "%s %s" $class . -}}
+{{- end -}}
+<blockquote class="{{ $class }}"
+  {{- range $k, $v := .Attributes }}
+    {{- if ne $k "class" }}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+    {{- end }}
+  {{- end }}>
+  {{- with .AlertTitle }}
+  <p><strong>{{ . }}</strong></p>
+  {{- end }}
+  {{- .Text }}
+</blockquote>
